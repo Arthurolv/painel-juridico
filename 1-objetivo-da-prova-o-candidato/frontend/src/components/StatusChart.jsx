@@ -1,6 +1,7 @@
-import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
-const colors = ['#2563eb', '#16a34a', '#dc2626', '#d97706'];
+const colors = { Agendado: '#4165a7', Concluído: '#257d68', Cancelado: '#b74f61', 'Em andamento': '#b37820' };
+const statusColor = (status) => colors[status] ?? '#667085';
 
 export default function StatusChart({ data, loading }) {
   return (
@@ -9,17 +10,21 @@ export default function StatusChart({ data, loading }) {
       {loading ? (
         <div className="empty-state">Carregando...</div>
       ) : (
-        <ResponsiveContainer width="100%" height={260}>
-          <PieChart>
-            <Pie data={data} dataKey="total" nameKey="status" innerRadius={55} outerRadius={92} paddingAngle={3}>
-              {data.map((entry, index) => (
-                <Cell key={entry.status} fill={colors[index % colors.length]} />
-              ))}
-            </Pie>
-            <Tooltip />
-            <Legend />
-          </PieChart>
-        </ResponsiveContainer>
+        <div className="status-chart">
+          <ResponsiveContainer width="100%" height={214}>
+            <PieChart>
+              <Pie data={data} dataKey="total" nameKey="status" innerRadius="61%" outerRadius="87%" paddingAngle={3} isAnimationActive={false}>
+                {data.map(({ status }) => <Cell key={status} fill={statusColor(status)} />)}
+              </Pie>
+              <Tooltip />
+            </PieChart>
+          </ResponsiveContainer>
+          <ul className="chart-legend">
+            {data.map(({ status, total }) => (
+              <li key={status}><span style={{ background: statusColor(status) }} aria-hidden="true" />{status}<strong>{total}</strong></li>
+            ))}
+          </ul>
+        </div>
       )}
     </article>
   );

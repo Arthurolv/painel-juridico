@@ -4,14 +4,14 @@ Aplicação full stack para consulta, análise e exportação de atendimentos ju
 
 ## Requisitos
 
-- Node.js 20.19 ou superior
+- Node.js 22.12 ou superior
 - npm 9 ou superior
 
 ## Como executar o back-end
 
 ```bash
 cd backend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -36,7 +36,7 @@ http://localhost:3001/api/atendimentos?search=ana&status=Concluído&page=1&limit
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
@@ -45,7 +45,7 @@ O front-end ficará disponível em `http://localhost:5173`.
 Também é possível instalar e rodar tudo pela raiz:
 
 ```bash
-npm install
+npm ci
 npm run install:all
 npm run dev
 ```

@@ -12,8 +12,8 @@ function buildQuery(params = {}) {
   return query.toString();
 }
 
-async function request(path) {
-  const response = await fetch(`${API_URL}${path}`);
+async function request(path, signal) {
+  const response = await fetch(`${API_URL}${path}`, { signal });
   const payload = await response.json();
 
   if (!response.ok || !payload.success) {
@@ -23,11 +23,24 @@ async function request(path) {
   return payload;
 }
 
-export async function fetchAtendimentos(params) {
+export async function fetchAtendimentos(params, signal) {
   const query = buildQuery(params);
-  return request(`/atendimentos${query ? `?${query}` : ''}`);
+  return request(`/atendimentos${query ? `?${query}` : ''}`, signal);
 }
 
-export async function fetchMetrics() {
-  return request('/metrics');
+export async function fetchMetrics(signal) {
+  return request('/metrics', signal);
+}
+
+export async function fetchAllAtendimentos(filters) {
+  const limit = 500;
+  const { data, meta } = await fetchAtendimentos({ ...filters, page: 1, limit });
+  const items = [...data];
+
+  for (let page = 2; page <= meta.totalPages; page += 1) {
+    const response = await fetchAtendimentos({ ...filters, page, limit });
+    items.push(...response.data);
+  }
+
+  return items;
 }

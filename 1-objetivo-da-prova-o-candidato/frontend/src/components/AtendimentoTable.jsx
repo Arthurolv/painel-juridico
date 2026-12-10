@@ -11,15 +11,15 @@ function formatCurrency(value) {
 
 export default function AtendimentoTable({ items, loading }) {
   if (loading) {
-    return <div className="empty-state">Carregando atendimentos...</div>;
+    return <div className="empty-state" role="status">Carregando atendimentos...</div>;
   }
 
   if (!items.length) {
-    return <div className="empty-state">Nenhum atendimento encontrado.</div>;
+    return <div className="empty-state" role="status">Nenhum atendimento encontrado.</div>;
   }
 
   return (
-    <div className="table-wrap">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Lista de atendimentos">
       <table>
         <thead>
           <tr>

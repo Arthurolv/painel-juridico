@@ -6,8 +6,8 @@ export default function Filters({ filters, onChange }) {
   return (
     <div className="filters-grid">
       <label>
-        Status
-        <select value={filters.status} onChange={(event) => onChange({ ...filters, status: event.target.value })}>
+        <span id="status-label">Status</span>
+        <select aria-labelledby="status-label" value={filters.status} onChange={(event) => onChange({ ...filters, status: event.target.value })}>
           {statusOptions.map((status) => (
             <option key={status || 'todos'} value={status}>{status || 'Todos'}</option>
           ))}
@@ -15,8 +15,8 @@ export default function Filters({ filters, onChange }) {
       </label>
 
       <label>
-        Área jurídica
-        <select value={filters.area} onChange={(event) => onChange({ ...filters, area: event.target.value })}>
+        <span id="area-label">Área jurídica</span>
+        <select aria-labelledby="area-label" value={filters.area} onChange={(event) => onChange({ ...filters, area: event.target.value })}>
           {areas.map((area) => (
             <option key={area || 'todas'} value={area}>{area || 'Todas'}</option>
           ))}
@@ -24,8 +24,8 @@ export default function Filters({ filters, onChange }) {
       </label>
 
       <label>
-        Advogado
-        <select value={filters.advogado} onChange={(event) => onChange({ ...filters, advogado: event.target.value })}>
+        <span id="advogado-label">Advogado</span>
+        <select aria-labelledby="advogado-label" value={filters.advogado} onChange={(event) => onChange({ ...filters, advogado: event.target.value })}>
           {advogados.map((advogado) => (
             <option key={advogado || 'todos'} value={advogado}>{advogado || 'Todos'}</option>
           ))}

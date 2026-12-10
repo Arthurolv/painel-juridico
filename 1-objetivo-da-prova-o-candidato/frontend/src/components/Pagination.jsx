@@ -12,13 +12,15 @@ export default function Pagination({ page, limit, total, totalPages, onPageChang
           ))}
         </select>
       </label>
-      <button onClick={() => onPageChange(page - 1)} disabled={page <= 1} title="Página anterior">
-        <ChevronLeft size={16} />
-      </button>
-      <strong>{page} / {totalPages}</strong>
-      <button onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} title="Próxima página">
-        <ChevronRight size={16} />
-      </button>
+      <div className="page-controls">
+        <button onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label="Página anterior">
+          <ChevronLeft size={16} />
+        </button>
+        <strong>{page} / {totalPages}</strong>
+        <button onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label="Próxima página">
+          <ChevronRight size={16} />
+        </button>
+      </div>
     </div>
   );
 }
