@@ -1,4 +1,4 @@
-# Painel de Atendimentos Jurídicos
+# Painel Jurídico
 
 Aplicação full stack para consultar agendamentos, acompanhar indicadores e exportar relatórios de atendimentos jurídicos. O projeto usa uma base demonstrativa em JSON.
 
@@ -17,7 +17,7 @@ Aplicação full stack para consultar agendamentos, acompanhar indicadores e exp
 Use Node.js 22.12 ou superior e npm. Após clonar o repositório, execute na pasta do projeto.
 
 ```bash
-cd 1-objetivo-da-prova-o-candidato
+cd painel-juridico
 npm ci
 npm run install:all
 npm run dev
@@ -33,7 +33,7 @@ Na mesma pasta, execute `npm test` para rodar os testes do back-end e `npm run b
 
 | Pasta | Responsabilidade |
 | --- | --- |
-| [`frontend/`](1-objetivo-da-prova-o-candidato/frontend/) | Interface em React e Vite, gráficos com Recharts e exportação de PDF com jsPDF. |
-| [`backend/`](1-objetivo-da-prova-o-candidato/backend/) | API REST em Node.js e Express, com filtros, paginação e agregações sobre a base JSON. |
+| [`frontend/`](painel-juridico/frontend/) | Interface em React e Vite, gráficos com Recharts e exportação de PDF com jsPDF. |
+| [`backend/`](painel-juridico/backend/) | API REST em Node.js e Express, com filtros, paginação e agregações sobre a base JSON. |
 
-Consulte a [documentação técnica](1-objetivo-da-prova-o-candidato/README.md) para ver os endpoints e as decisões do projeto.
+Consulte a [documentação técnica](painel-juridico/README.md) para ver os endpoints e as decisões do projeto.

@@ -98,10 +98,7 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-icon"><Scale size={28} aria-hidden="true" /></span>
-          <div>
-            <p className="eyebrow">Painel jurídico</p>
-            <h1>Atendimentos jurídicos</h1>
-          </div>
+          <h1>Painel Jurídico</h1>
         </div>
         <button className="refresh-button" onClick={() => setRefresh((value) => value + 1)} aria-label="Atualizar dados">
           <RefreshCw size={17} aria-hidden="true" />

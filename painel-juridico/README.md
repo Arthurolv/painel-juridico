@@ -1,4 +1,4 @@
-# Painel de Atendimentos Jurídicos
+# Painel Jurídico
 
 Aplicação full stack para consulta, análise e exportação de atendimentos jurídicos. O back-end expõe uma API REST em Node.js + Express usando um arquivo JSON como fonte de dados, e o front-end React apresenta KPIs, gráficos, filtros, paginação e exportação em CSV/PDF.
 
@@ -83,8 +83,8 @@ Raiz:
 
 ## Limitações conhecidas e melhorias futuras
 
-- O arquivo `backend/src/data/atendimentos.json` foi gerado como base mock local porque o arquivo citado no enunciado não estava presente no workspace.
-- Não há autenticação, pois o enunciado não solicitou controle de acesso.
+- O arquivo `backend/src/data/atendimentos.json` contém dados fictícios para demonstração.
+- A aplicação funciona sem autenticação.
 - O armazenamento é somente leitura em JSON; uma evolução natural seria persistir em banco de dados.
 - Testes automatizados cobrem funções principais de filtragem e agregação, mas a interface ainda poderia receber testes E2E.
 - O PDF exportado contém as colunas principais da listagem; relatórios mais completos poderiam incluir gráficos e resumos.
